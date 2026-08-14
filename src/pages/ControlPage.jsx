@@ -80,15 +80,6 @@ function ControlPage({ devices, toggleDevice }) {
             isOn={devices.fan}
             toggleDevice={toggleDevice}
           />
-
-          <DeviceToggle
-            icon="▣"
-            name="Television"
-            room="Living Room"
-            deviceKey="tv"
-            isOn={devices.tv}
-            toggleDevice={toggleDevice}
-          />
         </div>
       </section>
 
@@ -98,7 +89,7 @@ function ControlPage({ devices, toggleDevice }) {
             <span className="section-number">02</span>
             <h2>Bedroom</h2>
           </div>
-          <span className="room-status">1 DEVICE</span>
+          <span className="room-status">2 DEVICES</span>
         </div>
 
         <div className="device-grid">
@@ -108,6 +99,15 @@ function ControlPage({ devices, toggleDevice }) {
             room="Bedroom"
             deviceKey="bedroomLight"
             isOn={devices.bedroomLight}
+            toggleDevice={toggleDevice}
+          />
+
+          <DeviceToggle
+            icon="▣"
+            name="Television"
+            room="Bedroom"
+            deviceKey="tv"
+            isOn={devices.tv}
             toggleDevice={toggleDevice}
           />
         </div>

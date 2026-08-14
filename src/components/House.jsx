@@ -162,16 +162,27 @@ function DiningTable({ position, rotation }) {
     );
 }
 
-function WashingMachine({ position, rotation }) {
+function WashingMachine({ position, rotation, isOn, onClick }) {
     return (
-        <group position={position} rotation={rotation}>
+        <group
+            position={position}
+            rotation={rotation}
+            onClick={(event) => {
+                event.stopPropagation();
+                onClick();
+            }}
+        >
             <mesh castShadow position={[0, 0.5, 0]}>
                 <boxGeometry args={[0.7, 1.0, 0.7]} />
                 <meshStandardMaterial color="#e5e8ed" roughness={0.5} />
             </mesh>
             <mesh position={[0, 0.5, 0.36]}>
                 <cylinderGeometry args={[0.22, 0.22, 0.05, 16]} rotation={[Math.PI / 2, 0, 0]} />
-                <meshStandardMaterial color="#10131a" />
+                <meshStandardMaterial
+                    color={isOn ? "#65d69a" : "#10131a"}
+                    emissive={isOn ? "#2a8f5b" : "#000000"}
+                    emissiveIntensity={isOn ? 1.5 : 0}
+                />
             </mesh>
         </group>
     );
@@ -475,7 +486,12 @@ export default function House({ devices, security, toggleDevice }) {
             <DiningTable position={[2.5, 0, 1.5]} rotation={[0, 0, 0]} />
             
             {/* Washing machine on Balcony */}
-            <WashingMachine position={[5.4, 0, -4.0]} rotation={[0, -Math.PI / 2, 0]} />
+            <WashingMachine
+                position={[5.4, 0, -4.0]}
+                rotation={[0, -Math.PI / 2, 0]}
+                isOn={devices.washer}
+                onClick={() => toggleDevice("washer")}
+            />
 
             {/* DEVICES */}
             <TV
@@ -540,21 +556,24 @@ export default function House({ devices, security, toggleDevice }) {
 
             {/* CLICKABLE WALL SWITCHES */}
             <WallSwitch
-                position={[5.88, 1.3, 1.6]}
+                position={[5.9, 1.3, 1.6]}
+                rotation={[0, -Math.PI / 2, 0]}
                 label="LIGHT"
                 isOn={devices.livingLight}
                 onClick={() => toggleDevice("livingLight")}
             />
 
             <WallSwitch
-                position={[5.88, 1.3, 1.0]}
+                position={[5.9, 1.3, 1.0]}
+                rotation={[0, -Math.PI / 2, 0]}
                 label="FAN"
                 isOn={devices.fan}
                 onClick={() => toggleDevice("fan")}
             />
 
             <WallSwitch
-                position={[-3.88, 1.3, -3.25]}
+                position={[-3.9, 1.3, -3.25]}
+                rotation={[0, Math.PI / 2, 0]}
                 label="LIGHT"
                 isOn={devices.bedroomLight}
                 onClick={() => toggleDevice("bedroomLight")}

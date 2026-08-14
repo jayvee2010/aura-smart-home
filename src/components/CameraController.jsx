@@ -29,35 +29,48 @@ export default function CameraController({ activeRoom, controlsRef }) {
 
   const targetPosition = useRef([...cameraViews.OVERVIEW.position]);
   const targetLookAt = useRef([...cameraViews.OVERVIEW.target]);
+  const isTransitioning = useRef(false);
 
   useEffect(() => {
     targetPosition.current = [...cameraViews[activeRoom].position];
     targetLookAt.current = [...cameraViews[activeRoom].target];
+    isTransitioning.current = true;
   }, [activeRoom]);
 
   useFrame(() => {
+    if (!isTransitioning.current) return;
+
     // Smoothly move camera
-    camera.position.x +=
-      (targetPosition.current[0] - camera.position.x) * 0.05;
+    const dx = targetPosition.current[0] - camera.position.x;
+    const dy = targetPosition.current[1] - camera.position.y;
+    const dz = targetPosition.current[2] - camera.position.z;
 
-    camera.position.y +=
-      (targetPosition.current[1] - camera.position.y) * 0.05;
-
-    camera.position.z +=
-      (targetPosition.current[2] - camera.position.z) * 0.05;
+    camera.position.x += dx * 0.05;
+    camera.position.y += dy * 0.05;
+    camera.position.z += dz * 0.05;
 
     // Smoothly move OrbitControls target
     if (controlsRef.current) {
-      controlsRef.current.target.x +=
-        (targetLookAt.current[0] - controlsRef.current.target.x) * 0.05;
+      const tx = targetLookAt.current[0] - controlsRef.current.target.x;
+      const ty = targetLookAt.current[1] - controlsRef.current.target.y;
+      const tz = targetLookAt.current[2] - controlsRef.current.target.z;
 
-      controlsRef.current.target.y +=
-        (targetLookAt.current[1] - controlsRef.current.target.y) * 0.05;
-
-      controlsRef.current.target.z +=
-        (targetLookAt.current[2] - controlsRef.current.target.z) * 0.05;
+      controlsRef.current.target.x += tx * 0.05;
+      controlsRef.current.target.y += ty * 0.05;
+      controlsRef.current.target.z += tz * 0.05;
 
       controlsRef.current.update();
+
+      // Check if both position and target are close to destination
+      const posDistSq = dx * dx + dy * dy + dz * dz;
+      const targetDistSq = tx * tx + ty * ty + tz * tz;
+
+      if (posDistSq < 0.001 && targetDistSq < 0.001) {
+        camera.position.set(...targetPosition.current);
+        controlsRef.current.target.set(...targetLookAt.current);
+        controlsRef.current.update();
+        isTransitioning.current = false;
+      }
     }
   });
 
