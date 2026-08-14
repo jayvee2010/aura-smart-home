@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/immutability */
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 
@@ -8,18 +9,18 @@ const cameraViews = {
   },
 
   LIVING: {
-    position: [4, 5, 8],
-    target: [-1.5, 1, 0],
+    position: [8.5, 5, 4.5],
+    target: [3.5, 1, -0.25],
   },
 
   BEDROOM: {
-    position: [8, 5, 7],
-    target: [3.5, 1, 0],
+    position: [3.5, 5, 1.5],
+    target: [-1.5, 1, -3.25],
   },
 
   KITCHEN: {
-    position: [5, 5, 5],
-    target: [1, 1, -3.8],
+    position: [4.5, 5, 5.5],
+    target: [-0.25, 1, 1.25],
   },
 };
 

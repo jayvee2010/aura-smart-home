@@ -25,18 +25,18 @@ function Wall({ position, scale }) {
     );
 }
 
-function Floor({ position, size }) {
+function Floor({ position, size, color = "#161a23" }) {
     return (
         <mesh position={position} receiveShadow>
             <boxGeometry args={[size[0], 0.12, size[1]]} />
-            <meshStandardMaterial color="#161a23" roughness={0.9} />
+            <meshStandardMaterial color={color} roughness={0.9} />
         </mesh>
     );
 }
 
-function Sofa() {
+function Sofa({ position, rotation }) {
     return (
-        <group position={[-2.1, 0.55, 0.6]}>
+        <group position={position} rotation={rotation}>
             <mesh castShadow>
                 <boxGeometry args={[1.6, 0.55, 0.75]} />
                 <meshStandardMaterial color="#555d6c" />
@@ -50,9 +50,9 @@ function Sofa() {
     );
 }
 
-function CoffeeTable() {
+function CoffeeTable({ position, rotation }) {
     return (
-        <group position={[-0.8, 0.3, 0.8]}>
+        <group position={position} rotation={rotation}>
             <mesh castShadow>
                 <boxGeometry args={[1.2, 0.16, 0.65]} />
                 <meshStandardMaterial color="#8b7660" />
@@ -66,9 +66,9 @@ function CoffeeTable() {
     );
 }
 
-function Bed() {
+function Bed({ position, rotation }) {
     return (
-        <group position={[2.25, 0.45, 1.4]}>
+        <group position={position} rotation={rotation}>
             <mesh castShadow>
                 <boxGeometry args={[1.55, 0.45, 2.2]} />
                 <meshStandardMaterial color="#485363" />
@@ -87,26 +87,101 @@ function Bed() {
     );
 }
 
-function KitchenCounter() {
+function KitchenCounter({ position, rotation }) {
     return (
-        <group position={[0.1, 0.55, -2.6]}>
+        <group position={position} rotation={rotation}>
             <mesh castShadow>
-                <boxGeometry args={[3.3, 1.1, 0.65]} />
+                <boxGeometry args={[2.0, 1.1, 0.6]} />
                 <meshStandardMaterial color="#3d4654" />
             </mesh>
 
             <mesh position={[0, 0.58, 0]}>
-                <boxGeometry args={[3.4, 0.12, 0.72]} />
+                <boxGeometry args={[2.1, 0.12, 0.66]} />
                 <meshStandardMaterial color="#9198a3" />
             </mesh>
         </group>
     );
 }
 
-function TV({ isOn, onClick }) {
+function Toilet({ position, rotation }) {
+    return (
+        <group position={position} rotation={rotation}>
+            {/* Bowl */}
+            <mesh castShadow position={[0, 0.25, 0]}>
+                <boxGeometry args={[0.5, 0.5, 0.7]} />
+                <meshStandardMaterial color="#e5e8ed" />
+            </mesh>
+            {/* Tank */}
+            <mesh castShadow position={[0, 0.65, -0.25]}>
+                <boxGeometry args={[0.5, 0.5, 0.25]} />
+                <meshStandardMaterial color="#e5e8ed" />
+            </mesh>
+        </group>
+    );
+}
+
+function BathroomSink({ position, rotation }) {
+    return (
+        <group position={position} rotation={rotation}>
+            <mesh castShadow position={[0, 0.5, 0]}>
+                <boxGeometry args={[0.5, 1.0, 0.5]} />
+                <meshStandardMaterial color="#3d4654" />
+            </mesh>
+            <mesh position={[0, 0.52, 0]}>
+                <boxGeometry args={[0.54, 0.08, 0.54]} />
+                <meshStandardMaterial color="#e5e8ed" />
+            </mesh>
+        </group>
+    );
+}
+
+function DiningTable({ position, rotation }) {
+    return (
+        <group position={position} rotation={rotation}>
+            <mesh castShadow position={[0, 0.45, 0]}>
+                <boxGeometry args={[1.2, 0.1, 0.8]} />
+                <meshStandardMaterial color="#8b7660" />
+            </mesh>
+            <mesh position={[-0.5, 0.2, -0.3]}>
+                <boxGeometry args={[0.08, 0.4, 0.08]} />
+                <meshStandardMaterial color="#5b4637" />
+            </mesh>
+            <mesh position={[0.5, 0.2, -0.3]}>
+                <boxGeometry args={[0.08, 0.4, 0.08]} />
+                <meshStandardMaterial color="#5b4637" />
+            </mesh>
+            <mesh position={[-0.5, 0.2, 0.3]}>
+                <boxGeometry args={[0.08, 0.4, 0.08]} />
+                <meshStandardMaterial color="#5b4637" />
+            </mesh>
+            <mesh position={[0.5, 0.2, 0.3]}>
+                <boxGeometry args={[0.08, 0.4, 0.08]} />
+                <meshStandardMaterial color="#5b4637" />
+            </mesh>
+        </group>
+    );
+}
+
+function WashingMachine({ position, rotation }) {
+    return (
+        <group position={position} rotation={rotation}>
+            <mesh castShadow position={[0, 0.5, 0]}>
+                <boxGeometry args={[0.7, 1.0, 0.7]} />
+                <meshStandardMaterial color="#e5e8ed" roughness={0.5} />
+            </mesh>
+            <mesh position={[0, 0.5, 0.36]}>
+                <cylinderGeometry args={[0.22, 0.22, 0.05, 16]} rotation={[Math.PI / 2, 0, 0]} />
+                <meshStandardMaterial color="#10131a" />
+            </mesh>
+        </group>
+    );
+}
+
+function TV({ position, rotation, isOn, onClick }) {
     return (
         <group
-            position={[-3.1, 1.5, 0.1]}
+            position={position}
+            rotation={rotation}
             onClick={(event) => {
                 event.stopPropagation();
                 onClick();
@@ -129,7 +204,7 @@ function TV({ isOn, onClick }) {
     );
 }
 
-function Fan({ isOn, onClick }) {
+function Fan({ position, isOn, onClick }) {
     const rotation = useMemo(
         () => (isOn ? [0.1, 0.4, 0.05] : [0, 0, 0]),
         [isOn]
@@ -137,7 +212,7 @@ function Fan({ isOn, onClick }) {
 
     return (
         <group
-            position={[-0.3, 2.85, 0.4]}
+            position={position}
             rotation={rotation}
             onClick={(event) => {
                 event.stopPropagation();
@@ -192,10 +267,11 @@ function LightFixture({ position, isOn, onClick }) {
     );
 }
 
-function WallSwitch({ position, label, isOn, onClick }) {
+function WallSwitch({ position, rotation = [0, 0, 0], label, isOn, onClick }) {
     return (
         <group
             position={position}
+            rotation={rotation}
             onClick={(event) => {
                 event.stopPropagation();
                 onClick();
@@ -226,11 +302,12 @@ function WallSwitch({ position, label, isOn, onClick }) {
         </group>
     );
 }
+
 function MotionZone({ position, active, label }) {
     return (
         <group position={position}>
             {/* PIR sensor */}
-            <mesh>
+            <mesh position={[0, 0.1, 0]}>
                 <boxGeometry args={[0.28, 0.18, 0.18]} />
                 <meshStandardMaterial
                     color={active ? "#65d69a" : "#38404d"}
@@ -254,20 +331,22 @@ function MotionZone({ position, active, label }) {
             )}
 
             <Text
-                position={[0, 0.22, 0]}
+                position={[0, 0.32, 0]}
                 fontSize={0.13}
                 color={active ? "#8ff0bb" : "#6e7785"}
                 anchorX="center"
+                rotation={[-Math.PI / 2, 0, 0]}
             >
                 PIR · {label}
             </Text>
         </group>
     );
 }
-function FrontDoor({ isOpen }) {
+
+function FrontDoor({ position, isOpen }) {
     return (
         <group
-            position={[-0.3, 1.35, 2.42]}
+            position={position}
             rotation={[0, isOpen ? -Math.PI / 2.4 : 0, 0]}
         >
             <mesh position={[0.7, 0, 0]} castShadow>
@@ -286,12 +365,13 @@ function FrontDoor({ isOpen }) {
         </group>
     );
 }
-function SecurityBeacon({ status }) {
+
+function SecurityBeacon({ position, status }) {
     const danger =
         status === "HIGH RISK" || status === "CRITICAL";
 
     return (
-        <group position={[0, 2.75, 2.15]}>
+        <group position={position}>
             <mesh>
                 <cylinderGeometry args={[0.13, 0.13, 0.15, 24]} />
                 <meshStandardMaterial
@@ -316,85 +396,165 @@ export default function House({ devices, security, toggleDevice }) {
     return (
         <group>
             {/* FLOORS */}
-            <Floor position={[-1.5, 0, 0]} size={[5, 5]} />
-            <Floor position={[3.5, 0, 0]} size={[5, 5]} />
-            <Floor position={[1, 0, -3.8]} size={[5, 2.5]} />
+            {/* Living / Dining */}
+            <Floor position={[3.5, 0, -0.25]} size={[5, 5.5]} />
+            {/* Balcony */}
+            <Floor position={[3.5, 0, -4]} size={[5, 2]} color="#1d222e" />
+            {/* Bedroom */}
+            <Floor position={[-1.5, 0, -3.25]} size={[5, 3.5]} />
+            {/* Bath & WC */}
+            <Floor position={[-2.75, 0, 0.5]} size={[2.5, 4]} color="#11151d" />
+            {/* Kitchen */}
+            <Floor position={[-0.25, 0, 1.25]} size={[2.5, 2.5]} />
+            {/* Passage */}
+            <Floor position={[-0.25, 0, -0.75]} size={[2.5, 1.5]} />
 
             {/* OUTER WALLS - open front and roof for dollhouse view */}
-            <Wall position={[-4, 1.5, 0]} scale={[0.15, 3, 5]} />
-            <Wall position={[6, 1.5, 0]} scale={[0.15, 3, 5]} />
+            <Wall position={[-4, 1.5, -1.25]} scale={[0.15, 3, 7.5]} />
+            <Wall position={[6, 1.5, -1.25]} scale={[0.15, 3, 7.5]} />
             <Wall position={[1, 1.5, 2.5]} scale={[10, 3, 0.15]} />
             <Wall position={[1, 1.5, -5]} scale={[10, 3, 0.15]} />
 
             {/* ROOM DIVIDERS */}
-            <Wall position={[1, 1.5, 0.8]} scale={[0.15, 3, 3.4]} />
-            <Wall position={[1, 1.5, -2.5]} scale={[10, 3, 0.15]} />
+            {/* Bedroom - Living / Balcony */}
+            <Wall position={[1, 1.5, -3.25]} scale={[0.15, 3, 3.5]} />
+            {/* Bedroom - Bath / Passage */}
+            <Wall position={[-1.5, 1.5, -1.5]} scale={[5, 3, 0.15]} />
+            {/* Bath - WC */}
+            <Wall position={[-2.75, 1.5, 0.5]} scale={[2.5, 3, 0.15]} />
+            {/* Bath/WC - Passage/Kitchen */}
+            <Wall position={[-1.5, 1.5, 0.5]} scale={[0.15, 3, 4]} />
+            {/* Passage - Kitchen */}
+            <Wall position={[-0.25, 1.5, 0]} scale={[2.5, 3, 0.15]} />
+            {/* Kitchen - Living (leaves 1.5 opening for passage at Z = -1.5 to 0) */}
+            <Wall position={[1, 1.5, 1.25]} scale={[0.15, 3, 2.5]} />
 
             {/* ROOM LABELS */}
-            <RoomLabel position={[-1.5, 0.08, -1]}>
-                LIVING ROOM
+            <RoomLabel position={[3.5, 0.08, -0.25]}>
+                LIVING / DINING
             </RoomLabel>
 
-            <RoomLabel position={[3.5, 0.08, -1]}>
+            <RoomLabel position={[-1.5, 0.08, -3.25]}>
                 BEDROOM
             </RoomLabel>
 
-            <RoomLabel position={[1, 0.08, -3.8]}>
+            <RoomLabel position={[-0.25, 0.08, 1.25]}>
                 KITCHEN
             </RoomLabel>
 
+            <RoomLabel position={[-2.75, 0.08, 1.5]}>
+                WC
+            </RoomLabel>
+
+            <RoomLabel position={[-2.75, 0.08, -0.5]}>
+                BATH
+            </RoomLabel>
+
+            <RoomLabel position={[3.5, 0.08, -4]}>
+                BALCONY
+            </RoomLabel>
+
             {/* FURNITURE */}
-            <Sofa />
-            <CoffeeTable />
-            <Bed />
-            <KitchenCounter />
+            {/* Sofa along the right wall facing left */}
+            <Sofa position={[5.2, 0.55, 0.5]} rotation={[0, -Math.PI / 2, 0]} />
+            <CoffeeTable position={[4.0, 0.3, 0.5]} rotation={[0, -Math.PI / 2, 0]} />
+            
+            {/* Bed in bedroom headboard against left wall facing right */}
+            <Bed position={[-2.5, 0.45, -3.25]} rotation={[0, Math.PI / 2, 0]} />
+            
+            {/* Kitchen counter along left kitchen wall */}
+            <KitchenCounter position={[-1.2, 0.55, 1.25]} rotation={[0, Math.PI / 2, 0]} />
+            
+            {/* Toilet in WC */}
+            <Toilet position={[-3.5, 0, 1.5]} rotation={[0, Math.PI / 2, 0]} />
+            
+            {/* Bathroom sink in Bath */}
+            <BathroomSink position={[-3.5, 0, -0.5]} rotation={[0, Math.PI / 2, 0]} />
+            
+            {/* Dining table in Living/Dining area */}
+            <DiningTable position={[2.5, 0, 1.5]} rotation={[0, 0, 0]} />
+            
+            {/* Washing machine on Balcony */}
+            <WashingMachine position={[5.4, 0, -4.0]} rotation={[0, -Math.PI / 2, 0]} />
 
             {/* DEVICES */}
             <TV
+                position={[0.9, 1.5, -3.25]}
+                rotation={[0, Math.PI, 0]}
                 isOn={devices.tv}
                 onClick={() => toggleDevice("tv")}
             />
 
             <Fan
+                position={[3.5, 2.85, -0.25]}
                 isOn={devices.fan}
                 onClick={() => toggleDevice("fan")}
             />
 
             <LightFixture
-                position={[-1.5, 2.75, -0.5]}
+                position={[3.5, 2.75, -0.25]}
                 isOn={devices.livingLight}
                 onClick={() => toggleDevice("livingLight")}
             />
 
             <LightFixture
-                position={[3.5, 2.75, -0.5]}
+                position={[-1.5, 2.75, -3.25]}
                 isOn={devices.bedroomLight}
                 onClick={() => toggleDevice("bedroomLight")}
             />
 
             <LightFixture
-                position={[1, 2.75, -3.8]}
+                position={[-0.25, 2.75, 1.25]}
                 isOn={devices.kitchenLight}
                 onClick={() => toggleDevice("kitchenLight")}
             />
 
+            {/* ACTIVE SECURITY SYSTEM INTEGRATION */}
+            <FrontDoor
+                position={[3.5, 1.35, 2.42]}
+                isOpen={security?.doorOpen}
+            />
+
+            <SecurityBeacon
+                position={[3.5, 2.75, 2.15]}
+                status={security?.status}
+            />
+
+            <MotionZone
+                position={[3.5, 0.05, -0.25]}
+                active={security?.activeZones?.living}
+                label="LIVING"
+            />
+
+            <MotionZone
+                position={[-1.5, 0.05, -3.25]}
+                active={security?.activeZones?.bedroom}
+                label="BEDROOM"
+            />
+
+            <MotionZone
+                position={[-0.25, 0.05, 1.25]}
+                active={security?.activeZones?.kitchen}
+                label="KITCHEN"
+            />
+
             {/* CLICKABLE WALL SWITCHES */}
             <WallSwitch
-                position={[-3.88, 1.3, 1.6]}
+                position={[5.88, 1.3, 1.6]}
                 label="LIGHT"
                 isOn={devices.livingLight}
                 onClick={() => toggleDevice("livingLight")}
             />
 
             <WallSwitch
-                position={[-3.88, 1.3, 1.05]}
+                position={[5.88, 1.3, 1.0]}
                 label="FAN"
                 isOn={devices.fan}
                 onClick={() => toggleDevice("fan")}
             />
 
             <WallSwitch
-                position={[5.88, 1.3, 1.6]}
+                position={[-3.88, 1.3, -3.25]}
                 label="LIGHT"
                 isOn={devices.bedroomLight}
                 onClick={() => toggleDevice("bedroomLight")}
